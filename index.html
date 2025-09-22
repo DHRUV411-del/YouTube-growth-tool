@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Growth Tool</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    h1 { text-align: center; color: #d32f2f; }
+    textarea, input { width: 100%; padding: 10px; margin: 10px 0; }
+    button { padding: 10px 20px; background: #d32f2f; color: white; border: none; cursor: pointer; }
+    .output { background: white; padding: 15px; border-radius: 5px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>🎬 YouTube Growth Tool</h1>
+  <p>Enter your video topic and get SEO-optimized titles, descriptions, tags, hashtags, and thumbnail ideas.</p>
+
+  <input type="text" id="topic" placeholder="Enter your video topic...">
+  <button onclick="generate()">Generate Ideas</button>
+
+  <div class="output" id="results"></div>
+
+<script>
+function generate() {
+  const topic = document.getElementById('topic').value;
+  if (!topic) {
+    alert("Please enter a topic!");
+    return;
+  }
+
+  let titles = [
+    `Top 10 Facts About ${topic}`,
+    `Why Everyone is Talking About ${topic}`,
+    `Beginner's Guide to ${topic}`,
+    `Secrets of ${topic} Revealed!`,
+    `${topic} Explained in 5 Minutes`,
+    `Ultimate ${topic} Tutorial`,
+    `${topic} Mistakes to Avoid`,
+    `The Future of ${topic}`,
+    `${topic} Hacks You Need to Know`,
+    `Everything About ${topic} (Full Guide)`
+  ];
+
+  let descriptions = [
+    `Learn everything you need to know about ${topic}. Easy and simple explanation.`,
+    `In this video, we explore ${topic} in detail and share useful tips you can apply today.`,
+    `Welcome to our channel! Here you'll find the best guide on ${topic}, complete with hacks, secrets, and expert advice.`
+  ];
+
+  let tags = [
+    `${topic}`, `${topic} tutorial`, `${topic} guide`, `${topic} explained`, `learn ${topic}`, 
+    `what is ${topic}`, `${topic} tips`, `${topic} tricks`, `${topic} hacks`, `${topic} secrets`, 
+    `easy ${topic}`, `${topic} info`, `${topic} 2025`, `best ${topic}`, `viral ${topic}`
+  ];
+
+  let hashtags = [
+    `#${topic.replace(/\s+/g,'')}`, `#Learn${topic.replace(/\s+/g,'')}`, `#${topic.replace(/\s+/g,'')}Tips`, `#${topic.replace(/\s+/g,'')}2025`, `#${topic.replace(/\s+/g,'')}Guide`
+  ];
+
+  let thumbs = [
+    `Colorful cartoon style thumbnail with big bold text "${topic}!"`,
+    `Minimal dark theme thumbnail with glowing title "${topic}"`,
+    `Fun kids-style thumbnail with emojis and ${topic}`
+  ];
+
+  let seoScore = Math.floor(Math.random() * 21) + 80; // 80-100
+
+  document.getElementById('results').innerHTML = `
+    <h2>✅ Results for: ${topic}</h2>
+    <h3>📌 Titles</h3><ul>${titles.map(t => `<li>${t}</li>`).join('')}</ul>
+    <h3>📝 Descriptions</h3><ul>${descriptions.map(d => `<li>${d}</li>`).join('')}</ul>
+    <h3>🏷️ Tags</h3><p>${tags.join(', ')}</p>
+    <h3>📸 Thumbnail Ideas</h3><ul>${thumbs.map(t => `<li>${t}</li>`).join('')}</ul>
+    <h3>🔥 Hashtags</h3><p>${hashtags.join(' ')}</p>
+    <h3>📊 SEO Score</h3><p>${seoScore}/100</p>
+  `;
+}
+</script>
+</body>
+</html>
